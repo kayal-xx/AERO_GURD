@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AeroGuard Presentation</title>
+<meta name="claude:search" content="A cinematic, fully animated slide presentation for AeroGuard, a drone inspection service that uses AI to flag objects where standing water can collect. Click the AG logo to open the intro film, then move through animated slides on selling points, hardware with clickable component boxes and flow diagrams, flight features, software, a replayable AI detection demo, the business model and future scope. Mint-and-emerald theme with light-sweep transitions, like an interactive pitch-deck website.">
+<link rel="stylesheet" href="assets/css/cinematic.css">
+</head>
+<body>
+<div id="stage">
+
+<div id="bg" class="loop"><i></i><i></i><i></i><i></i><canvas id="dots" width="1920" height="1080"></canvas></div>
+
+<!-- 1 INTRO -->
+<section class="slide" id="s-intro" data-name="Introduction">
+ <div id="introImg"></div>
+ <div id="logoCover"></div>
+ <img id="logoMark" src="assets/img/ag-mark.png" alt="">
+ <div class="orbit loop"><svg viewBox="0 0 600 600"><g class="r1"><circle cx="300" cy="300" r="250" fill="none" stroke="#34C81D" stroke-width="3" stroke-dasharray="6 18" opacity=".8"/><circle cx="300" cy="50" r="8" fill="#34C81D"/></g><g class="r2"><circle cx="300" cy="300" r="282" fill="none" stroke="#05AE3C" stroke-width="2" stroke-dasharray="80 40 4 40" opacity=".55"/><circle cx="582" cy="300" r="6" fill="#05AE3C"/></g></svg></div>
+ <div class="ping loop"><b></b><b></b></div>
+ <div id="introSweep"></div>
+ <button id="logoBtn" aria-label="Play AeroGuard intro video"></button>
+ <div class="hint fx fx-left" style="--d:14"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Click the AG logo to play</div>
+</section>
+
+<!-- 2 VIDEO -->
+<section class="slide" id="s-video" data-name="Intro video">
+ <video id="vid" preload="metadata" playsinline></video>
+ <div id="vflash"><svg viewBox="0 0 24 24" id="vflashIco"></svg></div>
+ <button class="vbtn" id="bigPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button>
+ <button class="vbtn" id="skip">Skip video →</button>
+ <div id="vprog"></div>
+ <div id="verr"><div><h3>The video could not be played</h3><p>Press → or click Skip to continue the presentation.</p></div></div>
+ <div id="sting"><img src="assets/img/logo-lockup.png" alt="AeroGuard"></div>
+</section>
+
+<!-- 3 USP -->
+<section class="slide" id="s-usp" data-name="Unique selling points">
+ <div class="head"><img class="fx fx-down" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="fx fx-head" style="--d:1">Unique Selling Points</h2><div class="rule fx fx-grow" style="--d:2"></div></div>
+ <div class="usp" id="uspGrid"></div>
+</section>
+
+<!-- 4 HARDWARE -->
+<section class="slide" id="s-hw" data-name="Hardware">
+ <div class="hw-head">
+  <div><h2 class="fx fx-head">AeroGuard F450 Hardware</h2><p class="fx fx-up" style="--d:1">Quadcopter prototype and module integration</p></div>
+  <div class="tabs fx fx-right" style="--d:1"><i class="pill"></i><button class="sel" data-v="0">1 · Prototype components</button><button data-v="1">2 · Module integration</button></div>
+ </div>
+ <div class="hw-view fx fx-up" style="--d:2">
+  <div class="fr sel" id="frC">
+   <div class="zoom" id="zoom">
+    <img src="assets/img/hw-base.jpg" alt="" style="visibility:hidden">
+    <img class="layer" id="hwBase" src="assets/img/hw-base.jpg" alt="">
+    <img class="layer" id="hwOrig" src="assets/img/hw-components.jpg" alt="F450 quadcopter prototype with labelled components">
+    <img class="layer" id="hwLines" src="assets/img/hw-lines.png" alt="">
+    <div class="layer" id="hwPts"></div>
+    <div class="layer" id="hwLabels"></div>
+   </div>
+   <div class="info" id="info" role="dialog" aria-live="polite"><button class="x" id="infoX" aria-label="Close details">✕</button><h4></h4><p></p><small>Click the box again, press Esc or ✕ to zoom out</small></div>
+   <div class="tip">Click any component box to explore</div>
+  </div>
+  <div class="fr" id="frI">
+   <div class="zoom"><img src="assets/img/hw-integration.jpg" alt="Module integration: hardware connections and system workflow">
+    <div class="layer" id="mhl"></div>
+    <svg class="flow loop" viewBox="0 0 100 100" preserveAspectRatio="none">
+     <path class="p" d="M15.7 79.7H18.4M27.6 79.7H29.8M40.9 79.3H42.7M42.7 68.6V88.1M42.7 68.6H45.4M42.7 74.9H45.4M42.7 81.5H45.4M42.7 88.1H45.4M59.6 68.6H62.2M59.6 74.9H62.2M59.6 81.5H62.2M59.6 88.1H62.2"/>
+     <path class="s" d="M20 14.1H21.85V58M20 32.1H21.85M20 48.6H21.85M21.85 48.2H25M29.1 48.2H33.3M21.85 53.1H25M29.1 53.1H33.3M21.85 58H25M29.1 58H33.3M49.9 53.1H54.9M69.3 21V26.9M61.6 14.4H60V34.1H61.6"/>
+    </svg>
+   </div>
+   <div class="legend"><span style="--c:#34C81D">Power flow</span><span style="--c:#5FDCD4">Signal and data</span><span id="stepNow" style="--c:#05AE3C"><b>Step 1</b></span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 FLIGHT FEATURES -->
+<section class="slide" id="s-ff" data-name="Flight features">
+ <div class="head"><img class="fx fx-down" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="fx fx-head" style="--d:1">Flight Features</h2><p class="fx fx-up" style="--d:2">Control, safety and operating profile</p></div>
+ <div class="ff">
+  <div class="ffcol" id="ffL"></div>
+  <div class="ffc fx fx-scale" style="--d:3"><img class="loop" src="assets/img/ff-drone.jpg" alt="AeroGuard F450 drone"><i class="ring loop"></i><i class="ring loop"></i></div>
+  <div class="ffcol" id="ffR"></div>
+ </div>
+</section>
+
+<!-- 6 SOFTWARE -->
+<section class="slide" id="s-sw" data-name="Software">
+ <div class="head"><img class="fx fx-down" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="fx fx-head" style="--d:1">Software Platform</h2><div class="rule fx fx-grow" style="--d:2"></div></div>
+ <div class="sw">
+  <div>
+   <h3 class="fx fx-head" style="--d:2">Inspection to report, in one place</h3>
+   <p class="lead fx fx-up" style="--d:3">The AeroGuard web system brings drone images, AI results and site history together for every inspection.</p>
+   <div class="feat" id="swFeat"></div>
+   <div class="fx fx-up" style="--d:10"><a class="livebtn" id="liveBtn" href="http://localhost:4430" target="_blank" rel="noopener">Open live system <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a><span class="url">http://localhost:4430</span></div>
+  </div>
+  <div class="shotw">
+   <div class="shot fx fx-mask glowb" style="--d:4"><img class="loop" src="assets/img/usp3.jpg" alt="AeroGuard site history dashboard"></div>
+   <div id="chips" class="loop"></div>
+   <div class="wf fx fx-up" style="--d:8"><span style="animation-delay:0s">Upload</span><i></i><span style="animation-delay:2s">Detect</span><i></i><span style="animation-delay:4s">Verify</span><i></i><span style="animation-delay:6s">Report</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 AI -->
+<section class="slide" id="s-ai" data-name="AI detection">
+ <div class="head" style="padding-top:24px"><img class="fx fx-down" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="fx fx-head" style="--d:1">AI Detection Engine</h2></div>
+ <div class="pipe fx fx-up" style="--d:2" id="pipe"></div>
+ <div class="ai">
+  <div class="det fx fx-mask" style="--d:3" id="det">
+   <img src="assets/img/f-mosquito.jpg" alt="Aerial view of a garden with a tyre, a barrel and a water tank">
+   <svg class="bxs" viewBox="0 0 100 100" preserveAspectRatio="none"><rect pathLength="100" x="17" y="39" width="24" height="22"/><rect pathLength="100" x="69" y="36" width="18" height="26"/><rect pathLength="100" x="45" y="55" width="25" height="30"/></svg>
+   <span class="blab" style="left:17%;top:calc(39% - 38px)">Tire</span>
+   <span class="blab" style="left:69%;top:calc(36% - 38px)">Artificial Container</span>
+   <span class="blab" style="left:45%;top:calc(55% - 38px)">Artificial Container</span>
+   <div class="scan"></div>
+   <div class="hud">Objects flagged <b id="cnt">0</b></div>
+   <div class="review" id="review">⏳ Awaiting team verification</div>
+   <span class="cap">Illustrative animation · predefined boxes, not live model output</span>
+   <button class="replay" id="replay"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Replay detection</button>
+  </div>
+  <div>
+   <div class="specs" id="specs"></div>
+   <div class="cls" id="cls"></div>
+   <div class="note fx fx-up" style="--d:9"><b>What it does:</b> finds objects that could hold standing water. It does <b>not</b> confirm larvae, mosquitoes or active breeding, so every finding is checked by our team before the report.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 BUSINESS -->
+<section class="slide" id="s-bm" data-name="Business model">
+ <div class="head" style="padding-top:22px"><img class="fx fx-down" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="fx fx-head" style="--d:1;font-size:56px">Proposed Business &amp; Revenue Model</h2><p class="fx fx-up" style="--d:2">Drone as a Service (DaaS) – AI-assisted mosquito breeding risk monitoring</p><div class="rule fx fx-grow" style="--d:3"></div></div>
+ <div class="bm2">
+  <div class="fx fx-left" style="--d:3"><div class="panel col lift glowb" style="--d:3">
+   <div class="tagh fx fx-scale" style="--d:4">Business Model</div>
+   <div class="imask ill" style="--d:4"><img src="assets/img/bm-daas.jpg" alt="Drone with a no-purchase sign: customers do not buy the drone"></div>
+   <h3 class="fx fx-up" style="--d:6">Drone as a Service (DaaS)</h3>
+   <p class="sub fx fx-up" style="--d:6.5">A service-based model.</p>
+   <div class="note2 fx fx-up" id="bmNote" style="--d:7.5"></div>
+  </div></div>
+  <div class="arr fx fx-scale" style="--d:7"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></div>
+  <div class="fx fx-up" style="--d:4"><div class="panel col lift glowb" style="--d:4">
+   <div class="tagh fx fx-scale" style="--d:5">Our Solution – How It Works</div>
+   <div class="imask ill" style="--d:5"><img src="assets/img/bm-solution.jpg" alt="AeroGuard operator flying an inspection drone"></div>
+   <h3 class="fx fx-up" style="--d:7">AI-Assisted Monitoring Workflow</h3>
+   <p class="sub fx fx-up" style="--d:7.5">End-to-end service from aerial survey to risk report.</p>
+   <div class="wf2" id="wf2"></div>
+   <p class="foot fx fx-fade" style="--d:12">AI identifies potential breeding risks, which are verified by humans.</p>
+  </div></div>
+  <div class="arr fx fx-scale" style="--d:9"><svg viewBox="0 0 24 24"><path d="M5 12h13M12 6l6 6-6 6"/></svg></div>
+  <div class="fx fx-right" style="--d:5"><div class="panel col lift glowb" style="--d:5">
+   <div class="tagh fx fx-scale" style="--d:6">Revenue Model</div>
+   <div class="streams fx fx-grow" style="--d:7">Multiple Revenue Streams</div>
+   <div class="rev2" id="rev2"></div>
+  </div></div>
+ </div>
+ <div class="cust2">
+  <div class="lab fx fx-left" style="--d:12"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 5.5 2 5.5 5"/></svg>Target Customers</div>
+  <div class="grp fx fx-up" style="--d:13" id="b2g"></div>
+  <div class="grp fx fx-up" style="--d:14" id="b2b"></div>
+ </div>
+</section>
+
+<!-- 9 FUTURE -->
+<section class="slide" id="s-fs" data-name="Future scope">
+ <div class="head"><img class="fx fx-down" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="fx fx-head" style="--d:1">Future Scope</h2><p class="fx fx-up" style="--d:2">One drone platform, extended to new missions</p></div>
+ <svg class="links" viewBox="0 0 1920 1080" id="links"></svg>
+ <div class="hub fx fx-scale" style="--d:2"><svg viewBox="0 0 380 380" class="loop"><g class="r1"><circle cx="190" cy="190" r="175" fill="none" stroke="#34C81D" stroke-width="3" stroke-dasharray="5 15"/><circle cx="190" cy="15" r="9" fill="#34C81D"/></g></svg><div class="core"></div><button id="fsLogo" aria-label="Play the future scope video"></button></div>
+ <div class="hint fsHint fx fx-up" style="--d:13"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Click the AG logo to play the future scope video</div>
+ <div id="fsCards"></div>
+ <div id="jscreen" aria-hidden="true">
+  <div class="jhead"><img class="jx" style="--j:0" src="assets/img/logo-lockup.png" alt="AeroGuard"><h2 class="jx" style="--j:1">Our Build Journey</h2><p class="jx" style="--j:2">How we built the AeroGuard drone</p></div>
+  <div class="hub jhub jx" style="--j:3"><svg viewBox="0 0 380 380" class="loop"><g class="r1"><circle cx="190" cy="190" r="175" fill="none" stroke="#34C81D" stroke-width="3" stroke-dasharray="5 15"/><circle cx="190" cy="15" r="9" fill="#34C81D"/></g></svg><div class="core"></div><button id="jLogo" aria-label="Play the build journey video"></button></div>
+  <div class="hint jhint jx" style="--j:5"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Click the AG logo to play our build journey</div>
+ </div>
+ <div id="fsVid" aria-hidden="true">
+  <video id="fvid" preload="metadata" playsinline></video>
+  <video id="jvid" preload="metadata" playsinline style="display:none"></video>
+  <div class="vflash" id="fflash"><svg viewBox="0 0 24 24" id="fflashIco"></svg></div>
+  <button class="vbtn bigPlay" id="fBigPlay" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg></button>
+  <button class="vbtn skipb" id="fSkip">Skip video →</button>
+  <div class="vprog" id="fprog"></div>
+  <div class="verr" id="ferr"><div><h3>The video could not be played</h3><p>Press → or click Skip to continue.</p></div></div>
+ </div>
+ <div id="thanks" aria-hidden="true">
+  <div><div class="lk"><img src="assets/img/logo-lockup.png" alt="AeroGuard"></div><h2>Thank You</h2><p>Questions?</p></div>
+  <div class="tsweep"></div>
+  <div class="fly"><svg viewBox="0 0 64 64"><circle cx="14" cy="14" r="9"/><circle cx="50" cy="14" r="9"/><circle cx="14" cy="50" r="9"/><circle cx="50" cy="50" r="9"/><path d="M20 20l24 24M44 20L20 44"/><rect x="26" y="26" width="12" height="12" rx="3" fill="#fff"/></svg></div>
+ </div>
+</section>
+
+<div id="sweep"></div>
+<div id="reveal"></div>
+<div id="prog"></div>
+<div id="rail"></div>
+<div id="nav"><span id="count">1 / 9</span><button id="lite" title="Turn heavy animations off (L)">Lite</button><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button><button id="fs" aria-label="Full screen">⛶</button></div>
+</div>
+<script src="assets/js/cinematic.js"></script>
+</body>
+</html>
